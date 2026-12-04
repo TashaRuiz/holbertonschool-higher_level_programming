@@ -1,4 +1,4 @@
-task_01_jinja.pyfrom flask import Flask, render_template
+from flask import Flask, render_template
 
 app = Flask(__name__)
 
