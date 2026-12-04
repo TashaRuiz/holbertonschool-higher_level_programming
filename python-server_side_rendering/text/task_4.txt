@@ -1,0 +1,59 @@
+4. Extending Dynamic Data Display to Include SQLite in Flask
+Building on the previous exercise, you will now add the functionality to fetch and display data from a SQLite database in your Flask application. The application should allow users to choose between JSON, CSV, and SQL (SQLite database) as data sources using the source query parameter.
+
+Objective
+Set up and interact with a SQLite database in a Flask application.
+Extend existing functionality to handle multiple data sources.
+Implement error handling for database-related issues.
+Instructions
+Database Setup:
+SQLite Database File:
+
+Name your SQLite database file products.db.
+Table Structure:
+
+Create a Products table with columns: id (primary key), name, price, category.
+Example Data:
+
+Insert the following data into the Products table:
+id: 1, name: "Laptop", price: 799.99, category: "Electronics"
+id: 2, name: "Coffee Mug", price: 15.99, category: "Home Goods"
+Use the following script to create and populate the database:
+
+   import sqlite3
+
+   def create_database():
+       conn = sqlite3.connect('products.db')
+       cursor = conn.cursor()
+       cursor.execute('''
+           CREATE TABLE IF NOT EXISTS Products (
+               id INTEGER PRIMARY KEY,
+               name TEXT NOT NULL,
+               category TEXT NOT NULL,
+               price REAL NOT NULL
+           )
+       ''')
+       cursor.execute('''
+           INSERT INTO Products (id, name, category, price)
+           VALUES
+           (1, 'Laptop', 'Electronics', 799.99),
+           (2, 'Coffee Mug', 'Home Goods', 15.99)
+       ''')
+       conn.commit()
+       conn.close()
+
+   if __name__ == '__main__':
+       create_database()
+Modify the Existing Dynamic Template:
+Use the same HTML template (product_display.html) created in Task 3 for displaying product data.
+Implement SQLite Data Source:
+Extend the existing Flask route to handle source=sql as a query parameter.
+Implement logic to fetch data from the SQLite database when this parameter is used.
+Ensure that the same template is used to display data regardless of the source.
+Handle Error Cases:
+As in Task 3, display a "Wrong source" error message if an invalid source is provided.
+Implement appropriate error handling for database-related errors.
+Hints:
+Use Python's sqlite3 module to interact with the SQLite database.
+Define a function to read data from the SQLite database and convert it into a format suitable for rendering in the template.
+Use Flask's request.args to get the source query parameter and determine the data source.

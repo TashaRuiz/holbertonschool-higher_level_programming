@@ -1,0 +1,44 @@
+3. Displaying Data from JSON or CSV Files in Flask
+In this task, you will build a feature in your Flask application to read and display product data from two different data formats: JSON and CSV. You will create a single HTML template that can display data from either file type, depending on a query parameter provided in the URL. You will add functionality to your Flask application to filter product data based on an optional id query parameter. Additionally, you will handle edge cases such as invalid source parameter values or when the specified id is not found in the data.
+
+Objective
+Read and parse data from JSON and CSV files.
+Use query parameters in Flask to determine data sources and filter criteria.
+Implement error handling for invalid inputs and missing data.
+Render dynamic data in HTML templates using Jinja.
+Instructions
+Prepare Data Files:
+Create a JSON file (products.json) containing a list of products, each with an id, name, category, and price.
+
+ Example JSON content format:
+ [
+   {"id": 1, "name": "Laptop", "category": "Electronics", "price": 799.99},
+   {"id": 2, "name": "Coffee Mug", "category": "Home Goods", "price": 15.99}
+ ]
+Create a CSV file (products.csv) with similar data, using columns for id, name, category, and price.
+
+ Example CSV content:
+ id,name,category,price
+ 1,Laptop,Electronics,799.99
+ 2,Coffee Mug,Home Goods,15.99
+Create a Dynamic Template:
+In your templates folder, create an HTML template product_display.html for displaying the product data.
+Design the template to display the data in a table format with headings for Name, Category, and Price.
+Modify Flask Application:
+In task_03_files.py, create a route in your Flask application that accepts a source query parameter (values json or csv) and an optional id.
+Depending on the source parameter, read and parse data from the corresponding file.
+Implement logic to filter data by the specified id if provided. If id is not provided, display all products.
+Pass the parsed data to the product_display.html template for rendering.
+Implement File Reading Logic:
+Write functions to read and parse data from both JSON and CSV files.
+Ensure the data is converted into a format that can be easily displayed by the template.
+Handle Edge Cases:
+If source is neither json nor csv, return a "Wrong source" error message in the template.
+If id is provided but not found in the file, display a "Product not found" error message in the template.
+Modify the product_display.html template to handle and display error messages if necessary.
+Hints:
+Use Python's json module to read data from the JSON file.
+Use Python's csv module to read data from the CSV file.
+Utilize Flask's request.args to get query parameters.
+Use Jinja's templating features to conditionally display error messages and dynamic data.
+
