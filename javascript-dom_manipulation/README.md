@@ -1,0 +1,1 @@
+Directory for JavaScript DOM manipulation tasks
